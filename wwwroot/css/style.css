@@ -1,0 +1,198 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    background: #f4f5f7;
+    color: #222;
+}
+
+header {
+    background: #1f2937;
+    color: #fff;
+    padding: 1rem 2rem;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+}
+
+h2 {
+    margin-top: 1.5rem;
+}
+
+form {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 600px;
+}
+
+input, textarea, select, button {
+    font: inherit;
+    padding: 0.4rem;
+}
+
+textarea {
+    min-height: 60px;
+    resize: vertical;
+}
+
+.filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+#search {
+    flex: 1;
+    min-width: 200px;
+}
+
+.tasks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.task-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    border-left: 4px solid transparent;
+}
+
+    .task-card.overdue {
+        border-left-color: #b91c1c;
+        background: #fef2f2;
+    }
+
+    .task-card h3 {
+        margin: 0 0 0.5rem;
+    }
+
+    .task-card .description {
+        color: #555;
+        margin: 0 0 0.5rem;
+    }
+
+    .task-card .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+        font-size: 0.85rem;
+    }
+
+        .task-card .meta span {
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+        }
+
+.priority-low {
+    background: #e5e7eb;
+}
+
+.priority-medium {
+    background: #fef3c7;
+}
+
+.priority-high {
+    background: #fee2e2;
+}
+
+.status-new {
+    background: #dbeafe;
+}
+
+.status-inprogress {
+    background: #fef3c7;
+}
+
+.status-done {
+    background: #d1fae5;
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid #ccc;
+    background: #fff;
+    border-radius: 4px;
+    padding: 0.35rem 0.8rem;
+}
+
+    button:hover {
+        background: #f0f0f0;
+    }
+
+    button.danger {
+        color: #b91c1c;
+        border-color: #b91c1c;
+    }
+
+        button.danger:hover {
+            background: #fee2e2;
+        }
+
+#status {
+    min-height: 1.2em;
+    color: #555;
+    margin-bottom: 0.5rem;
+}
+
+    #status.error {
+        color: #b91c1c;
+    }
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+    .modal.hidden {
+        display: none;
+    }
+
+.modal-content {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    width: min(480px, 90vw);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 0.75rem 1rem;
+    }
+
+    main {
+        padding: 0.5rem 1rem;
+    }
+}

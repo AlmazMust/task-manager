@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Менеджер задач</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <header>
+        <h1>Менеджер задач</h1>
+    </header>
+
+    <main>
+        <section id="create-section">
+            <h2>Новая задача</h2>
+            <form id="create-form">
+                <input type="text" id="create-title" placeholder="Название" required maxlength="200" />
+                <textarea id="create-description" placeholder="Описание (необязательно)" maxlength="1000"></textarea>
+                <label>Срок: <input type="date" id="create-due-date" required /></label>
+                <label>
+                    Приоритет:
+                    <select id="create-priority" required>
+                        <option value="Low">Низкий</option>
+                        <option value="Medium" selected>Средний</option>
+                        <option value="High">Высокий</option>
+                    </select>
+                </label>
+                <label>
+                    Статус:
+                    <select id="create-status" required>
+                        <option value="New" selected>Новая</option>
+                        <option value="InProgress">В работе</option>
+                        <option value="Done">Выполнена</option>
+                    </select>
+                </label>
+                <button type="submit">Создать</button>
+            </form>
+        </section>
+
+        <section id="filter-section">
+            <h2>Фильтры</h2>
+            <div class="filters">
+                <select id="filter-status">
+                    <option value="">Все статусы</option>
+                    <option value="New">Новая</option>
+                    <option value="InProgress">В работе</option>
+                    <option value="Done">Выполнена</option>
+                </select>
+                <select id="filter-priority">
+                    <option value="">Все приоритеты</option>
+                    <option value="Low">Низкий</option>
+                    <option value="Medium">Средний</option>
+                    <option value="High">Высокий</option>
+                </select>
+                <input type="search" id="search" placeholder="Поиск по названию" />
+                <button type="button" id="filter-reset">Сбросить</button>
+            </div>
+        </section>
+
+        <section id="list-section">
+            <div id="status"></div>
+            <div id="tasks" class="tasks-grid"></div>
+        </section>
+    </main>
+
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Редактирование</h2>
+            <form id="edit-form">
+                <input type="hidden" id="edit-id" />
+                <label>Название <input type="text" id="edit-title" required maxlength="200" /></label>
+                <label>Описание <textarea id="edit-description" maxlength="1000"></textarea></label>
+                <label>Срок <input type="date" id="edit-due-date" required /></label>
+                <label>
+                    Приоритет
+                    <select id="edit-priority" required>
+                        <option value="Low">Низкий</option>
+                        <option value="Medium">Средний</option>
+                        <option value="High">Высокий</option>
+                    </select>
+                </label>
+                <label>
+                    Статус
+                    <select id="edit-status" required>
+                        <option value="New">Новая</option>
+                        <option value="InProgress">В работе</option>
+                        <option value="Done">Выполнена</option>
+                    </select>
+                </label>
+                <div class="modal-actions">
+                    <button type="submit">Сохранить</button>
+                    <button type="button" id="edit-cancel">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
