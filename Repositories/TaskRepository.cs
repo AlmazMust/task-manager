@@ -20,7 +20,6 @@ public class TaskRepository : ITaskRepository
 
         using var cmd = conn.CreateCommand();
 
-        // Динамический SQL с параметрами — защита от инъекций
         var sql = """
             SELECT id, title, description, due_date, priority, status, created_at, updated_at
             FROM tasks
@@ -43,8 +42,6 @@ public class TaskRepository : ITaskRepository
             cmd.Parameters.AddWithValue("$search", $"%{search.ToLower()}%");
         }
 
-        // Сначала «Новые», потом «В работе», потом «Выполнена».
-        // Внутри статуса — «Высокий» приоритет первым. Затем по сроку.
         sql += """
              ORDER BY
                 CASE status   WHEN 'New' THEN 0 WHEN 'InProgress' THEN 1 ELSE 2 END,
