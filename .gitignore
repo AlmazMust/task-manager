@@ -7,3 +7,4 @@ obj/
 .idea/
 *.user
 appsettings.Development.json
+appsettings.json
